@@ -1,0 +1,41 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_games_conceptPopGame_ts__mountConceptPopGame_getCurrentItem(["ConceptPop: Get Current Item"]):::endpoint
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick["ConceptPop: Handle Bubble Click"]:::process
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell["ConceptPop: Render Shell [+]"]:::process
+    src_games_conceptPopGame_ts__mountConceptPopGame_spawnWaveForCurrentItem["ConceptPop: Spawn Wave For Current Item"]:::process
+    src_games_conceptPopGame_ts__mountConceptPopGame_updateDOMPositions(["ConceptPop: Update DOMPositions"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_getContext(["TactileSoundEngine: Get Context"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime["Synthesize Marimba Success Chime"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop["Synthesize Bubble Pop SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce["Synthesize Safe-Failure Boing SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_speak(["Speak Text via Web Speech TTS"]):::endpoint
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    src_utils_visualRenderer_ts__escapeRegExp(["Escape Reg Exp"]):::endpoint
+    src_utils_visualRenderer_ts__maskAnswerInClue["Mask Answer In Clue"]:::process
+    style src_games_conceptPopGame_ts__mountConceptPopGame_renderShell stroke-width:4px
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -.->|"get current item"| src_games_conceptPopGame_ts__mountConceptPopGame_getCurrentItem
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -->|"synthesize marimba success chime"| src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -->|"speak text via web speech tts"| src_utils_soundEngine_ts__TactileSoundEngine_speak
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -->|"update dompositions"| src_games_conceptPopGame_ts__mountConceptPopGame_updateDOMPositions
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -->|"render shell"| src_games_conceptPopGame_ts__mountConceptPopGame_renderShell
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -->|"spawn wave for current item"| src_games_conceptPopGame_ts__mountConceptPopGame_spawnWaveForCurrentItem
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -->|"synthesize safe-failure boing sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce
+    src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick -.->|"mask answer in clue"| src_utils_visualRenderer_ts__maskAnswerInClue
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -.->|"get current item"| src_games_conceptPopGame_ts__mountConceptPopGame_getCurrentItem
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -->|"handle bubble click"| src_games_conceptPopGame_ts__mountConceptPopGame_handleBubbleClick
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -->|"speak text via web speech tts"| src_utils_soundEngine_ts__TactileSoundEngine_speak
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -->|"spawn wave for current item"| src_games_conceptPopGame_ts__mountConceptPopGame_spawnWaveForCurrentItem
+    src_games_conceptPopGame_ts__mountConceptPopGame_spawnWaveForCurrentItem -.->|"get current item"| src_games_conceptPopGame_ts__mountConceptPopGame_getCurrentItem
+    src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_visualRenderer_ts__maskAnswerInClue -.->|"escape reg exp"| src_utils_visualRenderer_ts__escapeRegExp

@@ -1,0 +1,19 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_main_ts__HocGiChoiNayApp_renderAuditModal["HocGiChoiNayApp: Render Audit Modal"]:::process
+    src_utils_cartoonArtEngine_ts__getItemCartoonImageUrl(["Get Item Cartoon Image Url"]):::endpoint
+    src_utils_cartoonArtEngine_ts__getVisualSourceLabel["Get Visual Source Label"]:::process
+    src_utils_cartoonArtEngine_ts__renderCartoonItemVisual["Render Cartoon Item Visual [+]"]:::process
+    src_utils_cartoonSceneRenderer_ts__auditItemVisual(["Audit Item Visual"]):::endpoint
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    style src_utils_cartoonArtEngine_ts__renderCartoonItemVisual stroke-width:4px
+    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"audit item visual"| src_utils_cartoonSceneRenderer_ts__auditItemVisual
+    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
+    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"get visual source label"| src_utils_cartoonArtEngine_ts__getVisualSourceLabel
+    src_utils_cartoonArtEngine_ts__getVisualSourceLabel -.->|"get item cartoon image url"| src_utils_cartoonArtEngine_ts__getItemCartoonImageUrl
+    src_utils_cartoonArtEngine_ts__renderCartoonItemVisual -.->|"get item cartoon image url"| src_utils_cartoonArtEngine_ts__getItemCartoonImageUrl

@@ -1,0 +1,20 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_utils_storageManager_ts__loadSavedLessonPacks["Load All Saved Lesson Packs"]:::process
+    src_utils_storageManager_ts__saveActiveLessonPack(["Persist Active Lesson Pack"]):::endpoint
+    src_utils_storageManager_ts__saveAllLessonPacks(["Save All Lesson Packs"]):::endpoint
+    src_utils_storageManager_ts__upsertLessonPack["Save / Update Lesson Pack"]:::process
+    src_utils_validator_ts__shuffleDeterministic(["Shuffle Deterministic"]):::endpoint
+    src_utils_validator_ts__synthesizeTrainTracksFromItems["Auto-Synthesize Train Tracks"]:::process
+    src_utils_validator_ts__validateLessonPack["Validate Unified JSON Schema"]:::process
+    src_utils_storageManager_ts__loadSavedLessonPacks -.->|"validate unified json schema"| src_utils_validator_ts__validateLessonPack
+    src_utils_storageManager_ts__loadSavedLessonPacks -->|"save all lesson packs"| src_utils_storageManager_ts__saveAllLessonPacks
+    src_utils_storageManager_ts__upsertLessonPack -.->|"load all saved lesson packs"| src_utils_storageManager_ts__loadSavedLessonPacks
+    src_utils_storageManager_ts__upsertLessonPack -->|"save all lesson packs"| src_utils_storageManager_ts__saveAllLessonPacks
+    src_utils_storageManager_ts__upsertLessonPack -->|"persist active lesson pack"| src_utils_storageManager_ts__saveActiveLessonPack
+    src_utils_validator_ts__synthesizeTrainTracksFromItems -.->|"shuffle deterministic"| src_utils_validator_ts__shuffleDeterministic
+    src_utils_validator_ts__validateLessonPack -.->|"auto-synthesize train tracks"| src_utils_validator_ts__synthesizeTrainTracksFromItems

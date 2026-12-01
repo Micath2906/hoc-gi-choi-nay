@@ -1,0 +1,99 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_data_grammarCatalog_ts__getClockChallengesForPack(["Get Clock Challenges For Pack"]):::endpoint
+    src_data_grammarCatalog_ts__isTimeLessonPack(["Is Time Lesson Pack"]):::endpoint
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame["Game 7: Cân Đòn Cân Bằng"]:::process
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_getCurrentItem(["BalanceScale: Get Current Item"]):::endpoint
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render["Render Active Wizard Screen [+]"]:::process
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_setupRound["BalanceScale: Setup Round"]:::process
+    src_games_chainTrainGame_ts__mountChainTrainGame["Game 5: Đoàn Tàu Nối Chuỗi"]:::process
+    src_games_chainTrainGame_ts__mountChainTrainGame_render["Render Active Wizard Screen [+]"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame["Mount Clock Time Game"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_getCurrentChallenge(["ClockTime: Get Current Challenge"]):::endpoint
+    src_games_clockTimeGame_ts__mountClockTimeGame_render["Render Active Wizard Screen [+]"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_setupRound["ClockTime: Setup Round"]:::process
+    src_games_conceptPopGame_ts__mountConceptPopGame["Game 3: Bong Bóng Khái Niệm"]:::process
+    src_games_conceptPopGame_ts__mountConceptPopGame_getCurrentItem(["ConceptPop: Get Current Item"]):::endpoint
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell["ConceptPop: Render Shell [+]"]:::process
+    src_games_conceptPopGame_ts__mountConceptPopGame_spawnWaveForCurrentItem["ConceptPop: Spawn Wave For Current Item"]:::process
+    src_games_flipMatchGame_ts__mountFlipMatchGame["Game 2: Lật Thẻ Ghép Cặp"]:::process
+    src_games_flipMatchGame_ts__mountFlipMatchGame_buildDeck["FlipMatch: Build Deck"]:::process
+    src_games_flipMatchGame_ts__mountFlipMatchGame_clearTimers(["FlipMatch: Clear Timers"]):::endpoint
+    src_games_flipMatchGame_ts__mountFlipMatchGame_render["Render Active Wizard Screen [+]"]:::process
+    src_games_pictureSentenceGame_ts__mountPictureSentenceGame["Mount Picture Sentence Game [+]"]:::process
+    src_games_sortingJarsGame_ts__mountSortingJarsGame["Game 4: Hũ Phân Loại"]:::process
+    src_games_sortingJarsGame_ts__mountSortingJarsGame_initGame(["SortingJars: Init Game"]):::endpoint
+    src_games_sortingJarsGame_ts__mountSortingJarsGame_render["Render Active Wizard Screen [+]"]:::process
+    src_games_whackMoleGame_ts__mountWhackMoleGame["Game 6: Đập Chuột Khái Niệm [+]"]:::process
+    src_games_wordTyperGame_ts__mountWordTyperGame["Game 1: Đoán Hình Gõ Chữ"]:::process
+    src_games_wordTyperGame_ts__mountWordTyperGame_getCurrentItem(["WordTyper: Get Current Item"]):::endpoint
+    src_games_wordTyperGame_ts__mountWordTyperGame_render["Render Active Wizard Screen [+]"]:::process
+    src_games_wordTyperGame_ts__mountWordTyperGame_setupRound["WordTyper: Setup Round"]:::process
+    src_games_wordTyperGame_ts__tokenizeTarget(["Tokenize Target"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame["Mount Selected Minigame Engine"]:::process
+    src_utils_validator_ts__shuffleDeterministic(["Shuffle Deterministic"]):::endpoint
+    src_utils_validator_ts__synthesizeTrainTracksFromItems["Auto-Synthesize Train Tracks"]:::process
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    style src_games_balanceScaleGame_ts__mountBalanceScaleGame_render stroke-width:4px
+    style src_games_chainTrainGame_ts__mountChainTrainGame_render stroke-width:4px
+    style src_games_clockTimeGame_ts__mountClockTimeGame_render stroke-width:4px
+    style src_games_conceptPopGame_ts__mountConceptPopGame_renderShell stroke-width:4px
+    style src_games_flipMatchGame_ts__mountFlipMatchGame_render stroke-width:4px
+    style src_games_pictureSentenceGame_ts__mountPictureSentenceGame stroke-width:4px
+    style src_games_sortingJarsGame_ts__mountSortingJarsGame_render stroke-width:4px
+    style src_games_whackMoleGame_ts__mountWhackMoleGame stroke-width:4px
+    style src_games_wordTyperGame_ts__mountWordTyperGame_render stroke-width:4px
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame -->|"setup round"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_setupRound
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame -->|"render active wizard screen"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_render
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -.->|"get current item"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_getCurrentItem
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -->|"setup round"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_setupRound
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_setupRound -.->|"get current item"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_getCurrentItem
+    src_games_chainTrainGame_ts__mountChainTrainGame -.->|"auto-synthesize train tracks"| src_utils_validator_ts__synthesizeTrainTracksFromItems
+    src_games_chainTrainGame_ts__mountChainTrainGame -->|"render active wizard screen"| src_games_chainTrainGame_ts__mountChainTrainGame_render
+    src_games_chainTrainGame_ts__mountChainTrainGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_clockTimeGame_ts__mountClockTimeGame -.->|"get clock challenges for pack"| src_data_grammarCatalog_ts__getClockChallengesForPack
+    src_games_clockTimeGame_ts__mountClockTimeGame -->|"setup round"| src_games_clockTimeGame_ts__mountClockTimeGame_setupRound
+    src_games_clockTimeGame_ts__mountClockTimeGame -->|"render active wizard screen"| src_games_clockTimeGame_ts__mountClockTimeGame_render
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -.->|"get current challenge"| src_games_clockTimeGame_ts__mountClockTimeGame_getCurrentChallenge
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -->|"setup round"| src_games_clockTimeGame_ts__mountClockTimeGame_setupRound
+    src_games_clockTimeGame_ts__mountClockTimeGame_setupRound -.->|"get current challenge"| src_games_clockTimeGame_ts__mountClockTimeGame_getCurrentChallenge
+    src_games_conceptPopGame_ts__mountConceptPopGame -->|"spawn wave for current item"| src_games_conceptPopGame_ts__mountConceptPopGame_spawnWaveForCurrentItem
+    src_games_conceptPopGame_ts__mountConceptPopGame -->|"render shell"| src_games_conceptPopGame_ts__mountConceptPopGame_renderShell
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -.->|"get current item"| src_games_conceptPopGame_ts__mountConceptPopGame_getCurrentItem
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_conceptPopGame_ts__mountConceptPopGame_renderShell -->|"spawn wave for current item"| src_games_conceptPopGame_ts__mountConceptPopGame_spawnWaveForCurrentItem
+    src_games_conceptPopGame_ts__mountConceptPopGame_spawnWaveForCurrentItem -.->|"get current item"| src_games_conceptPopGame_ts__mountConceptPopGame_getCurrentItem
+    src_games_flipMatchGame_ts__mountFlipMatchGame -->|"build deck"| src_games_flipMatchGame_ts__mountFlipMatchGame_buildDeck
+    src_games_flipMatchGame_ts__mountFlipMatchGame -->|"render active wizard screen"| src_games_flipMatchGame_ts__mountFlipMatchGame_render
+    src_games_flipMatchGame_ts__mountFlipMatchGame -->|"clear timers"| src_games_flipMatchGame_ts__mountFlipMatchGame_clearTimers
+    src_games_flipMatchGame_ts__mountFlipMatchGame_buildDeck -->|"clear timers"| src_games_flipMatchGame_ts__mountFlipMatchGame_clearTimers
+    src_games_flipMatchGame_ts__mountFlipMatchGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_flipMatchGame_ts__mountFlipMatchGame_render -->|"build deck"| src_games_flipMatchGame_ts__mountFlipMatchGame_buildDeck
+    src_games_sortingJarsGame_ts__mountSortingJarsGame -->|"init game"| src_games_sortingJarsGame_ts__mountSortingJarsGame_initGame
+    src_games_sortingJarsGame_ts__mountSortingJarsGame -->|"render active wizard screen"| src_games_sortingJarsGame_ts__mountSortingJarsGame_render
+    src_games_sortingJarsGame_ts__mountSortingJarsGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_sortingJarsGame_ts__mountSortingJarsGame_render -->|"init game"| src_games_sortingJarsGame_ts__mountSortingJarsGame_initGame
+    src_games_wordTyperGame_ts__mountWordTyperGame -->|"setup round"| src_games_wordTyperGame_ts__mountWordTyperGame_setupRound
+    src_games_wordTyperGame_ts__mountWordTyperGame -->|"render active wizard screen"| src_games_wordTyperGame_ts__mountWordTyperGame_render
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -.->|"get current item"| src_games_wordTyperGame_ts__mountWordTyperGame_getCurrentItem
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -->|"setup round"| src_games_wordTyperGame_ts__mountWordTyperGame_setupRound
+    src_games_wordTyperGame_ts__mountWordTyperGame_setupRound -.->|"get current item"| src_games_wordTyperGame_ts__mountWordTyperGame_getCurrentItem
+    src_games_wordTyperGame_ts__mountWordTyperGame_setupRound -.->|"tokenize target"| src_games_wordTyperGame_ts__tokenizeTarget
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"is time lesson pack"| src_data_grammarCatalog_ts__isTimeLessonPack
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"mount picture sentence game"| src_games_pictureSentenceGame_ts__mountPictureSentenceGame
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"mount clock time game"| src_games_clockTimeGame_ts__mountClockTimeGame
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"game 2: lật thẻ ghép cặp"| src_games_flipMatchGame_ts__mountFlipMatchGame
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"game 3: bong bóng khái niệm"| src_games_conceptPopGame_ts__mountConceptPopGame
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"game 4: hũ phân loại"| src_games_sortingJarsGame_ts__mountSortingJarsGame
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"game 5: đoàn tàu nối chuỗi"| src_games_chainTrainGame_ts__mountChainTrainGame
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"game 1: đoán hình gõ chữ"| src_games_wordTyperGame_ts__mountWordTyperGame
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"game 6: đập chuột khái niệm"| src_games_whackMoleGame_ts__mountWhackMoleGame
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"game 7: cân đòn cân bằng"| src_games_balanceScaleGame_ts__mountBalanceScaleGame
+    src_utils_validator_ts__synthesizeTrainTracksFromItems -.->|"shuffle deterministic"| src_utils_validator_ts__shuffleDeterministic

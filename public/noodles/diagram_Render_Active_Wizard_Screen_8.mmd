@@ -1,0 +1,61 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer["WordTyper: Check Answer [+]"]:::process
+    src_games_wordTyperGame_ts__mountWordTyperGame_getCurrentItem(["WordTyper: Get Current Item"]):::endpoint
+    src_games_wordTyperGame_ts__mountWordTyperGame_handleSlotClick["WordTyper: Handle Slot Click"]:::process
+    src_games_wordTyperGame_ts__mountWordTyperGame_handleTileClick["WordTyper: Handle Tile Click"]:::process
+    src_games_wordTyperGame_ts__mountWordTyperGame_render["Render Active Wizard Screen"]:::process
+    src_games_wordTyperGame_ts__mountWordTyperGame_revealOneHint["WordTyper: Reveal One Hint"]:::process
+    src_games_wordTyperGame_ts__mountWordTyperGame_setupRound["WordTyper: Setup Round"]:::process
+    src_games_wordTyperGame_ts__tokenizeTarget(["Tokenize Target"]):::endpoint
+    src_utils_cartoonArtEngine_ts__renderCartoonItemVisual["Render Cartoon Item Visual [+]"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_getContext(["TactileSoundEngine: Get Context"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip["Synthesize Wooden Tile Flip SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop["Synthesize Bubble Pop SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_speak(["Speak Text via Web Speech TTS"]):::endpoint
+    src_utils_visualRenderer_ts__cleanMeaningText["Clean Meaning Text"]:::process
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    src_utils_visualRenderer_ts__escapeRegExp(["Escape Reg Exp"]):::endpoint
+    src_utils_visualRenderer_ts__maskAnswerInClue["Mask Answer In Clue"]:::process
+    src_utils_visualRenderer_ts__renderItemVisualHTML["Render Bespoke SVG Visual Card"]:::process
+    style src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer stroke-width:4px
+    style src_utils_cartoonArtEngine_ts__renderCartoonItemVisual stroke-width:4px
+    src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer -.->|"get current item"| src_games_wordTyperGame_ts__mountWordTyperGame_getCurrentItem
+    src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer -->|"speak text via web speech tts"| src_utils_soundEngine_ts__TactileSoundEngine_speak
+    src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer -->|"render active wizard screen"| src_games_wordTyperGame_ts__mountWordTyperGame_render
+    src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer -->|"setup round"| src_games_wordTyperGame_ts__mountWordTyperGame_setupRound
+    src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer -.->|"mask answer in clue"| src_utils_visualRenderer_ts__maskAnswerInClue
+    src_games_wordTyperGame_ts__mountWordTyperGame_handleSlotClick -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_wordTyperGame_ts__mountWordTyperGame_handleSlotClick -->|"render active wizard screen"| src_games_wordTyperGame_ts__mountWordTyperGame_render
+    src_games_wordTyperGame_ts__mountWordTyperGame_handleTileClick -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_wordTyperGame_ts__mountWordTyperGame_handleTileClick -->|"render active wizard screen"| src_games_wordTyperGame_ts__mountWordTyperGame_render
+    src_games_wordTyperGame_ts__mountWordTyperGame_handleTileClick -.->|"check answer"| src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -.->|"get current item"| src_games_wordTyperGame_ts__mountWordTyperGame_getCurrentItem
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -.->|"render bespoke svg visual card"| src_utils_visualRenderer_ts__renderItemVisualHTML
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -.->|"clean meaning text"| src_utils_visualRenderer_ts__cleanMeaningText
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -.->|"mask answer in clue"| src_utils_visualRenderer_ts__maskAnswerInClue
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -->|"handle tile click"| src_games_wordTyperGame_ts__mountWordTyperGame_handleTileClick
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -->|"handle slot click"| src_games_wordTyperGame_ts__mountWordTyperGame_handleSlotClick
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -->|"check answer"| src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -->|"speak text via web speech tts"| src_utils_soundEngine_ts__TactileSoundEngine_speak
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -.->|"reveal one hint"| src_games_wordTyperGame_ts__mountWordTyperGame_revealOneHint
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -->|"setup round"| src_games_wordTyperGame_ts__mountWordTyperGame_setupRound
+    src_games_wordTyperGame_ts__mountWordTyperGame_render -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_wordTyperGame_ts__mountWordTyperGame_revealOneHint -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_wordTyperGame_ts__mountWordTyperGame_revealOneHint -->|"render active wizard screen"| src_games_wordTyperGame_ts__mountWordTyperGame_render
+    src_games_wordTyperGame_ts__mountWordTyperGame_revealOneHint -.->|"check answer"| src_games_wordTyperGame_ts__mountWordTyperGame_checkAnswer
+    src_games_wordTyperGame_ts__mountWordTyperGame_setupRound -.->|"get current item"| src_games_wordTyperGame_ts__mountWordTyperGame_getCurrentItem
+    src_games_wordTyperGame_ts__mountWordTyperGame_setupRound -.->|"tokenize target"| src_games_wordTyperGame_ts__tokenizeTarget
+    src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_visualRenderer_ts__cleanMeaningText -.->|"escape reg exp"| src_utils_visualRenderer_ts__escapeRegExp
+    src_utils_visualRenderer_ts__maskAnswerInClue -.->|"escape reg exp"| src_utils_visualRenderer_ts__escapeRegExp
+    src_utils_visualRenderer_ts__renderItemVisualHTML -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual

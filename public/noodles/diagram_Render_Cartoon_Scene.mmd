@@ -1,0 +1,127 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_utils_cartoonSceneRenderer_ts__hashString(["Hash String"]):::endpoint
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene["Render Cartoon Scene"]:::process
+    src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById["Render Cartoon Scene By Id [+]"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneAlarmBed["Scene Alarm Bed"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneArtRoom["Scene Art Room"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneBecauseIdea["Scene Because Idea"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneBikeKite["Scene Bike Kite"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneBirthdayParty["Scene Birthday Party"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneBreakfast["Scene Breakfast"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneBuilding["Scene Building"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneCampsite["Scene Campsite"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneChemistryFlask["Scene Chemistry Flask"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneChemistryMetalMagnet["Scene Chemistry Metal Magnet"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneCity["Scene City"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneClassroom["Scene Classroom"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneComputerRoom["Scene Computer Room"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneEnglishSubject["Scene English Subject"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneEthics["Scene Ethics"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneGarden["Scene Garden"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneGeneralBackdrop["Scene General Backdrop"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneHistoryGeography["Scene History Geography"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneITSubject["Scene ITSubject"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneLemonade["Scene Lemonade"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneLibrary["Scene Library"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneMathFraction["Scene Math Fraction"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneMathsSubject["Scene Maths Subject"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneMountains["Scene Mountains"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneMusicRoom["Scene Music Room"]:::process
+    src_utils_cartoonSceneRenderer_ts__scenePESubject["Scene PESubject"]:::process
+    src_utils_cartoonSceneRenderer_ts__scenePastTime["Scene Past Time"]:::process
+    src_utils_cartoonSceneRenderer_ts__scenePlayground["Scene Playground"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneSingerMic["Scene Singer Mic"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneSubjectStack["Scene Subject Stack"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneTimetable["Scene Timetable"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneTown["Scene Town"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneTrophyWin["Scene Trophy Win"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneVietnameseSubject["Scene Vietnamese Subject"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneVillage["Scene Village"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneWashBrush["Scene Wash Brush"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneWhyQuestion["Scene Why Question"]:::process
+    src_utils_cartoonSceneRenderer_ts__sceneZoo["Scene Zoo"]:::process
+    src_utils_cartoonSceneRenderer_ts__wrapSvg(["Wrap Svg"]):::endpoint
+    style src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById stroke-width:4px
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"render cartoon scene by id"| src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene mountains"| src_utils_cartoonSceneRenderer_ts__sceneMountains
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene village"| src_utils_cartoonSceneRenderer_ts__sceneVillage
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene town"| src_utils_cartoonSceneRenderer_ts__sceneTown
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene city"| src_utils_cartoonSceneRenderer_ts__sceneCity
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene computer room"| src_utils_cartoonSceneRenderer_ts__sceneComputerRoom
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene library"| src_utils_cartoonSceneRenderer_ts__sceneLibrary
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene playground"| src_utils_cartoonSceneRenderer_ts__scenePlayground
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene garden"| src_utils_cartoonSceneRenderer_ts__sceneGarden
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene music room"| src_utils_cartoonSceneRenderer_ts__sceneMusicRoom
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene art room"| src_utils_cartoonSceneRenderer_ts__sceneArtRoom
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene subject stack"| src_utils_cartoonSceneRenderer_ts__sceneSubjectStack
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene timetable"| src_utils_cartoonSceneRenderer_ts__sceneTimetable
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene itsubject"| src_utils_cartoonSceneRenderer_ts__sceneITSubject
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene ethics"| src_utils_cartoonSceneRenderer_ts__sceneEthics
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene why question"| src_utils_cartoonSceneRenderer_ts__sceneWhyQuestion
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene because idea"| src_utils_cartoonSceneRenderer_ts__sceneBecauseIdea
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene singer mic"| src_utils_cartoonSceneRenderer_ts__sceneSingerMic
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene chemistry flask"| src_utils_cartoonSceneRenderer_ts__sceneChemistryFlask
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene maths subject"| src_utils_cartoonSceneRenderer_ts__sceneMathsSubject
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene history geography"| src_utils_cartoonSceneRenderer_ts__sceneHistoryGeography
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene vietnamese subject"| src_utils_cartoonSceneRenderer_ts__sceneVietnameseSubject
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene english subject"| src_utils_cartoonSceneRenderer_ts__sceneEnglishSubject
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene pesubject"| src_utils_cartoonSceneRenderer_ts__scenePESubject
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene trophy win"| src_utils_cartoonSceneRenderer_ts__sceneTrophyWin
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene campsite"| src_utils_cartoonSceneRenderer_ts__sceneCampsite
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene zoo"| src_utils_cartoonSceneRenderer_ts__sceneZoo
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene past time"| src_utils_cartoonSceneRenderer_ts__scenePastTime
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene classroom"| src_utils_cartoonSceneRenderer_ts__sceneClassroom
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene building"| src_utils_cartoonSceneRenderer_ts__sceneBuilding
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene alarm bed"| src_utils_cartoonSceneRenderer_ts__sceneAlarmBed
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene breakfast"| src_utils_cartoonSceneRenderer_ts__sceneBreakfast
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene wash brush"| src_utils_cartoonSceneRenderer_ts__sceneWashBrush
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene lemonade"| src_utils_cartoonSceneRenderer_ts__sceneLemonade
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene birthday party"| src_utils_cartoonSceneRenderer_ts__sceneBirthdayParty
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene bike kite"| src_utils_cartoonSceneRenderer_ts__sceneBikeKite
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene math fraction"| src_utils_cartoonSceneRenderer_ts__sceneMathFraction
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene chemistry metal magnet"| src_utils_cartoonSceneRenderer_ts__sceneChemistryMetalMagnet
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"scene general backdrop"| src_utils_cartoonSceneRenderer_ts__sceneGeneralBackdrop
+    src_utils_cartoonSceneRenderer_ts__sceneAlarmBed -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneArtRoom -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneBecauseIdea -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneBikeKite -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneBirthdayParty -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneBreakfast -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneBuilding -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneCampsite -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneChemistryFlask -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneChemistryMetalMagnet -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneCity -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneClassroom -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneComputerRoom -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneEnglishSubject -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneEthics -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneGarden -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneGeneralBackdrop -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneGeneralBackdrop -.->|"hash string"| src_utils_cartoonSceneRenderer_ts__hashString
+    src_utils_cartoonSceneRenderer_ts__sceneHistoryGeography -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneITSubject -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneLemonade -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneLibrary -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneMathFraction -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneMathsSubject -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneMountains -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneMusicRoom -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__scenePESubject -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__scenePastTime -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__scenePlayground -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneSingerMic -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneSubjectStack -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneTimetable -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneTown -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneTrophyWin -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneVietnameseSubject -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneVillage -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneWashBrush -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneWhyQuestion -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg
+    src_utils_cartoonSceneRenderer_ts__sceneZoo -.->|"wrap svg"| src_utils_cartoonSceneRenderer_ts__wrapSvg

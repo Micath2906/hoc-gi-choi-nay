@@ -1,0 +1,53 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_games_clockTimeGame_ts__mountClockTimeGame_adjustHour["ClockTime: Adjust Hour"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_adjustMinute["ClockTime: Adjust Minute"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_checkClockAnswer["ClockTime: Check Clock Answer [+]"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_getCurrentChallenge(["ClockTime: Get Current Challenge"]):::endpoint
+    src_games_clockTimeGame_ts__mountClockTimeGame_handlePointerRotateOnSvg["ClockTime: Handle Pointer Rotate On Svg"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_render["Render Active Wizard Screen"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_renderClockSvg(["ClockTime: Render Clock Svg"]):::endpoint
+    src_games_clockTimeGame_ts__mountClockTimeGame_setExactHour["ClockTime: Set Exact Hour"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_setExactMinute["ClockTime: Set Exact Minute"]:::process
+    src_games_clockTimeGame_ts__mountClockTimeGame_setupRound["ClockTime: Setup Round"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_getContext(["TactileSoundEngine: Get Context"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip["Synthesize Wooden Tile Flip SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop["Synthesize Bubble Pop SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_speak(["Speak Text via Web Speech TTS"]):::endpoint
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    style src_games_clockTimeGame_ts__mountClockTimeGame_checkClockAnswer stroke-width:4px
+    src_games_clockTimeGame_ts__mountClockTimeGame_adjustHour -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_clockTimeGame_ts__mountClockTimeGame_adjustHour -->|"render active wizard screen"| src_games_clockTimeGame_ts__mountClockTimeGame_render
+    src_games_clockTimeGame_ts__mountClockTimeGame_adjustMinute -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_clockTimeGame_ts__mountClockTimeGame_adjustMinute -->|"render active wizard screen"| src_games_clockTimeGame_ts__mountClockTimeGame_render
+    src_games_clockTimeGame_ts__mountClockTimeGame_checkClockAnswer -.->|"get current challenge"| src_games_clockTimeGame_ts__mountClockTimeGame_getCurrentChallenge
+    src_games_clockTimeGame_ts__mountClockTimeGame_checkClockAnswer -->|"speak text via web speech tts"| src_utils_soundEngine_ts__TactileSoundEngine_speak
+    src_games_clockTimeGame_ts__mountClockTimeGame_checkClockAnswer -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_clockTimeGame_ts__mountClockTimeGame_checkClockAnswer -->|"render active wizard screen"| src_games_clockTimeGame_ts__mountClockTimeGame_render
+    src_games_clockTimeGame_ts__mountClockTimeGame_checkClockAnswer -->|"setup round"| src_games_clockTimeGame_ts__mountClockTimeGame_setupRound
+    src_games_clockTimeGame_ts__mountClockTimeGame_handlePointerRotateOnSvg -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_clockTimeGame_ts__mountClockTimeGame_handlePointerRotateOnSvg -->|"render active wizard screen"| src_games_clockTimeGame_ts__mountClockTimeGame_render
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -.->|"get current challenge"| src_games_clockTimeGame_ts__mountClockTimeGame_getCurrentChallenge
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -.->|"render clock svg"| src_games_clockTimeGame_ts__mountClockTimeGame_renderClockSvg
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -->|"set exact hour"| src_games_clockTimeGame_ts__mountClockTimeGame_setExactHour
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -->|"set exact minute"| src_games_clockTimeGame_ts__mountClockTimeGame_setExactMinute
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -->|"handle pointer rotate on svg"| src_games_clockTimeGame_ts__mountClockTimeGame_handlePointerRotateOnSvg
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -.->|"adjust hour"| src_games_clockTimeGame_ts__mountClockTimeGame_adjustHour
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -.->|"adjust minute"| src_games_clockTimeGame_ts__mountClockTimeGame_adjustMinute
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -.->|"check clock answer"| src_games_clockTimeGame_ts__mountClockTimeGame_checkClockAnswer
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -->|"speak text via web speech tts"| src_utils_soundEngine_ts__TactileSoundEngine_speak
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_clockTimeGame_ts__mountClockTimeGame_render -->|"setup round"| src_games_clockTimeGame_ts__mountClockTimeGame_setupRound
+    src_games_clockTimeGame_ts__mountClockTimeGame_setExactHour -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_clockTimeGame_ts__mountClockTimeGame_setExactHour -->|"render active wizard screen"| src_games_clockTimeGame_ts__mountClockTimeGame_render
+    src_games_clockTimeGame_ts__mountClockTimeGame_setExactMinute -->|"synthesize wooden tile flip sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip
+    src_games_clockTimeGame_ts__mountClockTimeGame_setExactMinute -->|"render active wizard screen"| src_games_clockTimeGame_ts__mountClockTimeGame_render
+    src_games_clockTimeGame_ts__mountClockTimeGame_setupRound -.->|"get current challenge"| src_games_clockTimeGame_ts__mountClockTimeGame_getCurrentChallenge
+    src_utils_soundEngine_ts__TactileSoundEngine_playCardFlip -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext

@@ -1,0 +1,23 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_utils_onlineImageFetcher_ts__isKidSafeResult(["Is Kid Safe Result"]):::endpoint
+    src_utils_onlineImageFetcher_ts__searchArasaacCartoons["Search Arasaac Cartoons"]:::process
+    src_utils_onlineImageFetcher_ts__searchIconifyColorful(["Search Iconify Colorful"]):::endpoint
+    src_utils_onlineImageFetcher_ts__searchInternetArchiveImages["Search Internet Archive Images"]:::process
+    src_utils_onlineImageFetcher_ts__searchInternetImages["Search Internet Images"]:::process
+    src_utils_onlineImageFetcher_ts__searchWikimediaCommonsImages["Search Wikimedia Commons Images"]:::process
+    src_utils_onlineImageFetcher_ts__searchWikipediaImages["Search Wikipedia Images"]:::process
+    src_utils_onlineImageFetcher_ts__searchArasaacCartoons -.->|"is kid safe result"| src_utils_onlineImageFetcher_ts__isKidSafeResult
+    src_utils_onlineImageFetcher_ts__searchInternetArchiveImages -.->|"is kid safe result"| src_utils_onlineImageFetcher_ts__isKidSafeResult
+    src_utils_onlineImageFetcher_ts__searchInternetImages -.->|"is kid safe result"| src_utils_onlineImageFetcher_ts__isKidSafeResult
+    src_utils_onlineImageFetcher_ts__searchInternetImages -.->|"search arasaac cartoons"| src_utils_onlineImageFetcher_ts__searchArasaacCartoons
+    src_utils_onlineImageFetcher_ts__searchInternetImages -.->|"search iconify colorful"| src_utils_onlineImageFetcher_ts__searchIconifyColorful
+    src_utils_onlineImageFetcher_ts__searchInternetImages -.->|"search internet archive images"| src_utils_onlineImageFetcher_ts__searchInternetArchiveImages
+    src_utils_onlineImageFetcher_ts__searchInternetImages -.->|"search wikimedia commons images"| src_utils_onlineImageFetcher_ts__searchWikimediaCommonsImages
+    src_utils_onlineImageFetcher_ts__searchInternetImages -.->|"search wikipedia images"| src_utils_onlineImageFetcher_ts__searchWikipediaImages
+    src_utils_onlineImageFetcher_ts__searchWikimediaCommonsImages -.->|"is kid safe result"| src_utils_onlineImageFetcher_ts__isKidSafeResult
+    src_utils_onlineImageFetcher_ts__searchWikipediaImages -.->|"is kid safe result"| src_utils_onlineImageFetcher_ts__isKidSafeResult

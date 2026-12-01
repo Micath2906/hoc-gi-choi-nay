@@ -1,0 +1,46 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_games_whackMoleGame_ts__mountWhackMoleGame_getCurrentItem(["WhackMole: Get Current Item"]):::endpoint
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow["WhackMole: On Whack Burrow"]:::process
+    src_games_whackMoleGame_ts__mountWhackMoleGame_populateBurrows["WhackMole: Populate Burrows"]:::process
+    src_games_whackMoleGame_ts__mountWhackMoleGame_render["Render Active Wizard Screen [+]"]:::process
+    src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle["WhackMole: Start Mole Cycle"]:::process
+    src_games_whackMoleGame_ts__mountWhackMoleGame_stopMoleCycle(["WhackMole: Stop Mole Cycle"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_getContext(["TactileSoundEngine: Get Context"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime["Synthesize Marimba Success Chime"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop["Synthesize Bubble Pop SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce["Synthesize Safe-Failure Boing SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_speak(["Speak Text via Web Speech TTS"]):::endpoint
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    src_utils_visualRenderer_ts__escapeRegExp(["Escape Reg Exp"]):::endpoint
+    src_utils_visualRenderer_ts__maskAnswerInClue["Mask Answer In Clue"]:::process
+    style src_games_whackMoleGame_ts__mountWhackMoleGame_render stroke-width:4px
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -.->|"get current item"| src_games_whackMoleGame_ts__mountWhackMoleGame_getCurrentItem
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"stop mole cycle"| src_games_whackMoleGame_ts__mountWhackMoleGame_stopMoleCycle
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"synthesize marimba success chime"| src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"speak text via web speech tts"| src_utils_soundEngine_ts__TactileSoundEngine_speak
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"render active wizard screen"| src_games_whackMoleGame_ts__mountWhackMoleGame_render
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"populate burrows"| src_games_whackMoleGame_ts__mountWhackMoleGame_populateBurrows
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"start mole cycle"| src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"synthesize safe-failure boing sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce
+    src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -.->|"mask answer in clue"| src_utils_visualRenderer_ts__maskAnswerInClue
+    src_games_whackMoleGame_ts__mountWhackMoleGame_populateBurrows -.->|"get current item"| src_games_whackMoleGame_ts__mountWhackMoleGame_getCurrentItem
+    src_games_whackMoleGame_ts__mountWhackMoleGame_render -.->|"get current item"| src_games_whackMoleGame_ts__mountWhackMoleGame_getCurrentItem
+    src_games_whackMoleGame_ts__mountWhackMoleGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_whackMoleGame_ts__mountWhackMoleGame_render -->|"on whack burrow"| src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow
+    src_games_whackMoleGame_ts__mountWhackMoleGame_render -->|"start mole cycle"| src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle
+    src_games_whackMoleGame_ts__mountWhackMoleGame_render -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_whackMoleGame_ts__mountWhackMoleGame_render -->|"populate burrows"| src_games_whackMoleGame_ts__mountWhackMoleGame_populateBurrows
+    src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle -->|"stop mole cycle"| src_games_whackMoleGame_ts__mountWhackMoleGame_stopMoleCycle
+    src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle -->|"populate burrows"| src_games_whackMoleGame_ts__mountWhackMoleGame_populateBurrows
+    src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle -->|"render active wizard screen"| src_games_whackMoleGame_ts__mountWhackMoleGame_render
+    src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_visualRenderer_ts__maskAnswerInClue -.->|"escape reg exp"| src_utils_visualRenderer_ts__escapeRegExp

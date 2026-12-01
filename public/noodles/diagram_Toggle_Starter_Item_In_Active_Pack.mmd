@@ -1,0 +1,69 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_main_ts__HocGiChoiNayApp_bindEvents["Bind UI & Wizard Events [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_getCurrentSubjectDef(["Get Current Subject Def"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame["Mount Selected Minigame Engine [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_removeItemFromActivePack["Remove Item From Active Pack [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_render["Render Active Wizard Screen"]:::process
+    src_main_ts__HocGiChoiNayApp_renderAddSubjectModal(["Render Custom Subject Modal"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_renderAiImageModal["Render Visual Mode Config Modal"]:::process
+    src_main_ts__HocGiChoiNayApp_renderArchitectureModal(["Render Noodles Codebase Map"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen["Route Wizard Step View [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_renderJsonAiModal["Render JSON & AI Generator Modal"]:::process
+    src_main_ts__HocGiChoiNayApp_showToast(["Show Toast"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_toggleStarterItemInActivePack["Toggle Starter Item In Active Pack"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_getContext(["Get Context"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_isMuted(["Is Muted"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop["Synthesize Bubble Pop SFX"]:::process
+    src_utils_storageManager_ts__saveAllLessonPacks(["Save All Lesson Packs"]):::endpoint
+    src_utils_storageManager_ts__upsertLessonPack["Save / Update Lesson Pack [+]"]:::process
+    src_utils_validator_ts__buildAISystemPrompt(["Build AI Lesson System Prompt"]):::endpoint
+    src_utils_validator_ts__shuffleDeterministic(["Shuffle Deterministic"]):::endpoint
+    src_utils_validator_ts__synthesizeTrainTracksFromItems["Auto-Synthesize Train Tracks"]:::process
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    src_utils_visualRenderer_ts__getImageGenConfig(["Load Image Generation Config"]):::endpoint
+    style src_main_ts__HocGiChoiNayApp_bindEvents stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_mountActiveMinigame stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_removeItemFromActivePack stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen stroke-width:4px
+    style src_utils_storageManager_ts__upsertLessonPack stroke-width:4px
+    src_main_ts__HocGiChoiNayApp_bindEvents -->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_bindEvents -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"auto-synthesize train tracks"| src_utils_validator_ts__synthesizeTrainTracksFromItems
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"save / update lesson pack"| src_utils_storageManager_ts__upsertLessonPack
+    src_main_ts__HocGiChoiNayApp_bindEvents -->|"show toast"| src_main_ts__HocGiChoiNayApp_showToast
+    src_main_ts__HocGiChoiNayApp_bindEvents -->|"remove item from active pack"| src_main_ts__HocGiChoiNayApp_removeItemFromActivePack
+    src_main_ts__HocGiChoiNayApp_bindEvents -->|"toggle starter item in active pack"| src_main_ts__HocGiChoiNayApp_toggleStarterItemInActivePack
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"build ai lesson system prompt"| src_utils_validator_ts__buildAISystemPrompt
+    src_main_ts__HocGiChoiNayApp_removeItemFromActivePack -->|"show toast"| src_main_ts__HocGiChoiNayApp_showToast
+    src_main_ts__HocGiChoiNayApp_removeItemFromActivePack -.->|"auto-synthesize train tracks"| src_utils_validator_ts__synthesizeTrainTracksFromItems
+    src_main_ts__HocGiChoiNayApp_removeItemFromActivePack -.->|"save / update lesson pack"| src_utils_storageManager_ts__upsertLessonPack
+    src_main_ts__HocGiChoiNayApp_removeItemFromActivePack -->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_render -.->|"get current subject def"| src_main_ts__HocGiChoiNayApp_getCurrentSubjectDef
+    src_main_ts__HocGiChoiNayApp_render -.->|"load image generation config"| src_utils_visualRenderer_ts__getImageGenConfig
+    src_main_ts__HocGiChoiNayApp_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_render -.->|"is muted"| src_utils_soundEngine_ts__TactileSoundEngine_isMuted
+    src_main_ts__HocGiChoiNayApp_render -.->|"route wizard step view"| src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen
+    src_main_ts__HocGiChoiNayApp_render -.->|"render custom subject modal"| src_main_ts__HocGiChoiNayApp_renderAddSubjectModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render visual mode config modal"| src_main_ts__HocGiChoiNayApp_renderAiImageModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render json & ai generator modal"| src_main_ts__HocGiChoiNayApp_renderJsonAiModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render noodles codebase map"| src_main_ts__HocGiChoiNayApp_renderArchitectureModal
+    src_main_ts__HocGiChoiNayApp_render -->|"bind ui & wizard events"| src_main_ts__HocGiChoiNayApp_bindEvents
+    src_main_ts__HocGiChoiNayApp_render -->|"mount selected minigame engine"| src_main_ts__HocGiChoiNayApp_mountActiveMinigame
+    src_main_ts__HocGiChoiNayApp_renderAiImageModal -.->|"load image generation config"| src_utils_visualRenderer_ts__getImageGenConfig
+    src_main_ts__HocGiChoiNayApp_renderAiImageModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderJsonAiModal -.->|"build ai lesson system prompt"| src_utils_validator_ts__buildAISystemPrompt
+    src_main_ts__HocGiChoiNayApp_renderJsonAiModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_toggleStarterItemInActivePack -->|"remove item from active pack"| src_main_ts__HocGiChoiNayApp_removeItemFromActivePack
+    src_main_ts__HocGiChoiNayApp_toggleStarterItemInActivePack -.->|"auto-synthesize train tracks"| src_utils_validator_ts__synthesizeTrainTracksFromItems
+    src_main_ts__HocGiChoiNayApp_toggleStarterItemInActivePack -.->|"save / update lesson pack"| src_utils_storageManager_ts__upsertLessonPack
+    src_main_ts__HocGiChoiNayApp_toggleStarterItemInActivePack -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_main_ts__HocGiChoiNayApp_toggleStarterItemInActivePack -->|"show toast"| src_main_ts__HocGiChoiNayApp_showToast
+    src_main_ts__HocGiChoiNayApp_toggleStarterItemInActivePack -->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_storageManager_ts__upsertLessonPack -->|"save all lesson packs"| src_utils_storageManager_ts__saveAllLessonPacks
+    src_utils_validator_ts__synthesizeTrainTracksFromItems -.->|"shuffle deterministic"| src_utils_validator_ts__shuffleDeterministic

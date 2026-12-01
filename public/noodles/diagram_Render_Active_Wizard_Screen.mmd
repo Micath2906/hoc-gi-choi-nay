@@ -1,0 +1,29 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_getCurrentItem(["BalanceScale: Get Current Item"]):::endpoint
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_placeWeightOnRightPan["BalanceScale: Place Weight On Right Pan [+]"]:::process
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render["Render Active Wizard Screen"]:::process
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_setupRound["BalanceScale: Setup Round"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_getContext(["TactileSoundEngine: Get Context"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop["Synthesize Bubble Pop SFX"]:::process
+    src_utils_visualRenderer_ts__cleanMeaningText["Clean Meaning Text"]:::process
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    src_utils_visualRenderer_ts__escapeRegExp(["Escape Reg Exp"]):::endpoint
+    style src_games_balanceScaleGame_ts__mountBalanceScaleGame_placeWeightOnRightPan stroke-width:4px
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_placeWeightOnRightPan -.->|"get current item"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_getCurrentItem
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_placeWeightOnRightPan -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_placeWeightOnRightPan -->|"render active wizard screen"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_render
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_placeWeightOnRightPan -->|"setup round"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_setupRound
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -.->|"get current item"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_getCurrentItem
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -.->|"clean meaning text"| src_utils_visualRenderer_ts__cleanMeaningText
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -->|"place weight on right pan"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_placeWeightOnRightPan
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_render -->|"setup round"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_setupRound
+    src_games_balanceScaleGame_ts__mountBalanceScaleGame_setupRound -.->|"get current item"| src_games_balanceScaleGame_ts__mountBalanceScaleGame_getCurrentItem
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_visualRenderer_ts__cleanMeaningText -.->|"escape reg exp"| src_utils_visualRenderer_ts__escapeRegExp

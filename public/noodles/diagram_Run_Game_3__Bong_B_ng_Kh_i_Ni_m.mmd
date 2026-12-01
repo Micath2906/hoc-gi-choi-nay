@@ -1,0 +1,21 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_games_conceptPopGame_ts__mountConceptPopGame["Run Game 3: Bong Bóng Khái Niệm"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_getContext(["Get Context"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime["Synthesize Marimba Success Chime"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop["Synthesize Bubble Pop SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce["Synthesize Safe-Failure Boing SFX"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_speak(["Speak Text via Web Speech TTS"]):::endpoint
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    src_games_conceptPopGame_ts__mountConceptPopGame -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
+    src_games_conceptPopGame_ts__mountConceptPopGame -->|"synthesize marimba success chime"| src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime
+    src_games_conceptPopGame_ts__mountConceptPopGame -->|"speak text via web speech tts"| src_utils_soundEngine_ts__TactileSoundEngine_speak
+    src_games_conceptPopGame_ts__mountConceptPopGame -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_games_conceptPopGame_ts__mountConceptPopGame -->|"synthesize safe-failure boing sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce
+    src_utils_soundEngine_ts__TactileSoundEngine_playBubbleChime -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_soundEngine_ts__TactileSoundEngine_playPop -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
+    src_utils_soundEngine_ts__TactileSoundEngine_playSpringBounce -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext

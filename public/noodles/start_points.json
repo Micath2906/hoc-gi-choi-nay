@@ -1,0 +1,11 @@
+[
+  "src/data/starterPacks.ts::buildUnitCatalogPack",
+  "src/games/conceptPopGame.ts::mountConceptPopGame.tick",
+  "src/main.ts::bootstrapApp",
+  "src/utils/onlineImageFetcher.ts::searchOpenverse",
+  "src/utils/promptBuilder.ts::buildVisualPrompt",
+  "src/utils/soundEngine.ts::TactileSoundEngine.constructor",
+  "src/utils/visualRenderer.ts::getGeneratedImageUrl",
+  "vite.config.ts::internetImageSearchPlugin",
+  "vite.config.ts::internetImageSearchPlugin.configureServer"
+]

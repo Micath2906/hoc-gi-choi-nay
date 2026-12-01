@@ -1,0 +1,117 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_data_grammarCatalog_ts__getGrammarPointsForPack(["Get Grammar Points For Pack"]):::endpoint
+    src_data_grammarCatalog_ts__isTimeLessonPack(["Is Time Lesson Pack"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_bindEvents["Bind UI & Wizard Events [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_getCurrentSubjectDef(["HocGiChoiNayApp: Get Current Subject Def"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_getPacksForSubjectAndGrade(["HocGiChoiNayApp: Get Packs For Subject And Grade"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages["HocGiChoiNayApp: Hydrate Online Vocab Images"]:::process
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame["Mount Selected Minigame Engine [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_render["Render Active Wizard Screen"]:::process
+    src_main_ts__HocGiChoiNayApp_renderAddSubjectModal(["Render Custom Subject Modal"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_renderAiImageModal["Render Visual Mode Config Modal"]:::process
+    src_main_ts__HocGiChoiNayApp_renderArchitectureModal(["Render Noodles Codebase Map"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_renderAuditFixModal["HocGiChoiNayApp: Render Audit Fix Modal"]:::process
+    src_main_ts__HocGiChoiNayApp_renderAuditModal["HocGiChoiNayApp: Render Audit Modal [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen["Route Wizard Step View [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_renderEditorDrawer["HocGiChoiNayApp: Render Editor Drawer"]:::process
+    src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup["HocGiChoiNayApp: Render Internet Search Popup"]:::process
+    src_main_ts__HocGiChoiNayApp_renderJsonAiModal["Render JSON & AI Generator Modal"]:::process
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor["Render Step 2: Unit & Editor"]:::process
+    src_main_ts__HocGiChoiNayApp_renderUnitHeroVisual["HocGiChoiNayApp: Render Unit Hero Visual"]:::process
+    src_main_ts__HocGiChoiNayApp_renderVocabCardInlineControls["HocGiChoiNayApp: Render Vocab Card Inline Controls"]:::process
+    src_main_ts__HocGiChoiNayApp_shortUnitTitle(["HocGiChoiNayApp: Short Unit Title"]):::endpoint
+    src_utils_cartoonArtEngine_ts__getTopicBannerIllustrationUrl(["Get Topic Banner Illustration Url"]):::endpoint
+    src_utils_cartoonArtEngine_ts__renderCartoonItemVisual["Render Cartoon Item Visual [+]"]:::process
+    src_utils_cartoonSceneRenderer_ts__auditItemVisual(["Audit Item Visual"]):::endpoint
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene["Render Cartoon Scene [+]"]:::process
+    src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById["Render Cartoon Scene By Id [+]"]:::process
+    src_utils_cartoonSceneRenderer_ts__searchCuratedSvgScenes(["Search Curated Svg Scenes"]):::endpoint
+    src_utils_onlineImageFetcher_ts__buildKidFriendlySearchChips(["Build Kid Friendly Search Chips"]):::endpoint
+    src_utils_onlineImageFetcher_ts__isKidSafeResult(["Is Kid Safe Result"]):::endpoint
+    src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem["Resolve Online Image For Item [+]"]:::process
+    src_utils_phonetics_ts__approximateVietWord(["Approximate Viet Word"]):::endpoint
+    src_utils_phonetics_ts__getPhoneticForItem["Get Phonetic For Item"]:::process
+    src_utils_soundEngine_ts__TactileSoundEngine_isMuted(["TactileSoundEngine: Is Muted"]):::endpoint
+    src_utils_validator_ts__buildAISystemPrompt(["Build AI Lesson System Prompt"]):::endpoint
+    src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
+    src_utils_visualRenderer_ts__getImageGenConfig(["Load Image Generation Config"]):::endpoint
+    style src_main_ts__HocGiChoiNayApp_bindEvents stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_mountActiveMinigame stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_renderAuditModal stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen stroke-width:4px
+    style src_utils_cartoonArtEngine_ts__renderCartoonItemVisual stroke-width:4px
+    style src_utils_cartoonSceneRenderer_ts__renderCartoonScene stroke-width:4px
+    style src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById stroke-width:4px
+    style src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem stroke-width:4px
+    src_main_ts__HocGiChoiNayApp_bindEvents -->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"get packs for subject and grade"| src_main_ts__HocGiChoiNayApp_getPacksForSubjectAndGrade
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"render cartoon scene"| src_utils_cartoonSceneRenderer_ts__renderCartoonScene
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"audit item visual"| src_utils_cartoonSceneRenderer_ts__auditItemVisual
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"resolve online image for item"| src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"build ai lesson system prompt"| src_utils_validator_ts__buildAISystemPrompt
+    src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages -.->|"resolve online image for item"| src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem
+    src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages -.->|"render cartoon scene"| src_utils_cartoonSceneRenderer_ts__renderCartoonScene
+    src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame -.->|"is time lesson pack"| src_data_grammarCatalog_ts__isTimeLessonPack
+    src_main_ts__HocGiChoiNayApp_render -.->|"get current subject def"| src_main_ts__HocGiChoiNayApp_getCurrentSubjectDef
+    src_main_ts__HocGiChoiNayApp_render -.->|"load image generation config"| src_utils_visualRenderer_ts__getImageGenConfig
+    src_main_ts__HocGiChoiNayApp_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_render -.->|"is muted"| src_utils_soundEngine_ts__TactileSoundEngine_isMuted
+    src_main_ts__HocGiChoiNayApp_render -.->|"route wizard step view"| src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen
+    src_main_ts__HocGiChoiNayApp_render -.->|"render custom subject modal"| src_main_ts__HocGiChoiNayApp_renderAddSubjectModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render visual mode config modal"| src_main_ts__HocGiChoiNayApp_renderAiImageModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render audit modal"| src_main_ts__HocGiChoiNayApp_renderAuditModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render audit fix modal"| src_main_ts__HocGiChoiNayApp_renderAuditFixModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render internet search popup"| src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup
+    src_main_ts__HocGiChoiNayApp_render -.->|"render json & ai generator modal"| src_main_ts__HocGiChoiNayApp_renderJsonAiModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render noodles codebase map"| src_main_ts__HocGiChoiNayApp_renderArchitectureModal
+    src_main_ts__HocGiChoiNayApp_render -->|"bind ui & wizard events"| src_main_ts__HocGiChoiNayApp_bindEvents
+    src_main_ts__HocGiChoiNayApp_render -.->|"hydrate online vocab images"| src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages
+    src_main_ts__HocGiChoiNayApp_render -->|"mount selected minigame engine"| src_main_ts__HocGiChoiNayApp_mountActiveMinigame
+    src_main_ts__HocGiChoiNayApp_renderAiImageModal -.->|"load image generation config"| src_utils_visualRenderer_ts__getImageGenConfig
+    src_main_ts__HocGiChoiNayApp_renderAiImageModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"search curated svg scenes"| src_utils_cartoonSceneRenderer_ts__searchCuratedSvgScenes
+    src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
+    src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"audit item visual"| src_utils_cartoonSceneRenderer_ts__auditItemVisual
+    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
+    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen -.->|"render step 2: unit & editor"| src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor
+    src_main_ts__HocGiChoiNayApp_renderEditorDrawer -.->|"search curated svg scenes"| src_utils_cartoonSceneRenderer_ts__searchCuratedSvgScenes
+    src_main_ts__HocGiChoiNayApp_renderEditorDrawer -.->|"render cartoon scene by id"| src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById
+    src_main_ts__HocGiChoiNayApp_renderEditorDrawer -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderEditorDrawer -.->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup -.->|"search curated svg scenes"| src_utils_cartoonSceneRenderer_ts__searchCuratedSvgScenes
+    src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup -.->|"build kid friendly search chips"| src_utils_onlineImageFetcher_ts__buildKidFriendlySearchChips
+    src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup -.->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_renderJsonAiModal -.->|"build ai lesson system prompt"| src_utils_validator_ts__buildAISystemPrompt
+    src_main_ts__HocGiChoiNayApp_renderJsonAiModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"get current subject def"| src_main_ts__HocGiChoiNayApp_getCurrentSubjectDef
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"get packs for subject and grade"| src_main_ts__HocGiChoiNayApp_getPacksForSubjectAndGrade
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"get grammar points for pack"| src_data_grammarCatalog_ts__getGrammarPointsForPack
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"short unit title"| src_main_ts__HocGiChoiNayApp_shortUnitTitle
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"is time lesson pack"| src_data_grammarCatalog_ts__isTimeLessonPack
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"render unit hero visual"| src_main_ts__HocGiChoiNayApp_renderUnitHeroVisual
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"audit item visual"| src_utils_cartoonSceneRenderer_ts__auditItemVisual
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"render editor drawer"| src_main_ts__HocGiChoiNayApp_renderEditorDrawer
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"get phonetic for item"| src_utils_phonetics_ts__getPhoneticForItem
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
+    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"render vocab card inline controls"| src_main_ts__HocGiChoiNayApp_renderVocabCardInlineControls
+    src_main_ts__HocGiChoiNayApp_renderUnitHeroVisual -.->|"get topic banner illustration url"| src_utils_cartoonArtEngine_ts__getTopicBannerIllustrationUrl
+    src_main_ts__HocGiChoiNayApp_renderUnitHeroVisual -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
+    src_main_ts__HocGiChoiNayApp_renderVocabCardInlineControls -.->|"search curated svg scenes"| src_utils_cartoonSceneRenderer_ts__searchCuratedSvgScenes
+    src_main_ts__HocGiChoiNayApp_renderVocabCardInlineControls -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
+    src_main_ts__HocGiChoiNayApp_renderVocabCardInlineControls -.->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_utils_cartoonArtEngine_ts__renderCartoonItemVisual -.->|"render cartoon scene"| src_utils_cartoonSceneRenderer_ts__renderCartoonScene
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene -.->|"render cartoon scene by id"| src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById
+    src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById -.->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem -.->|"is kid safe result"| src_utils_onlineImageFetcher_ts__isKidSafeResult
+    src_utils_phonetics_ts__getPhoneticForItem -.->|"approximate viet word"| src_utils_phonetics_ts__approximateVietWord

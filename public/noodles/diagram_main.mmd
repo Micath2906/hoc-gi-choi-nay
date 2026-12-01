@@ -1,0 +1,107 @@
+graph LR
+    classDef start fill:#e0f2f1,stroke:#00897b,stroke-width:2.5px,color:#004d40
+    classDef process fill:#e3f2fd,stroke:#1e88e5,stroke-width:2px,color:#0d47a1
+    classDef endpoint fill:#fce4ec,stroke:#e53935,stroke-width:2px,color:#880e4f
+    classDef updated fill:#fff9c4,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef new fill:#c8e6c9,stroke:#43a047,stroke-width:2px,color:#1b5e20
+    src_data_starterPacks_ts__buildUnitCatalogPack{{"Build Curriculum Unit Pack"}}:::start
+    src_games_conceptPopGame_ts__mountConceptPopGame_tick{{"ConceptPop: Tick"}}:::start
+    src_games_conceptPopGame_ts__mountConceptPopGame_updateDOMPositions(["ConceptPop: Update DOMPositions"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_bindEvents["Bind UI & Wizard Events [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_constructor["Initialize App State"]:::process
+    src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages["HocGiChoiNayApp: Hydrate Online Vocab Images"]:::process
+    src_main_ts__HocGiChoiNayApp_mountActiveMinigame["Mount Selected Minigame Engine [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_render["Render Active Wizard Screen"]:::process
+    src_main_ts__HocGiChoiNayApp_renderAddSubjectModal(["Render Custom Subject Modal"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_renderAiImageModal["Render Visual Mode Config Modal"]:::process
+    src_main_ts__HocGiChoiNayApp_renderArchitectureModal(["Render Noodles Codebase Map"]):::endpoint
+    src_main_ts__HocGiChoiNayApp_renderAuditFixModal["HocGiChoiNayApp: Render Audit Fix Modal"]:::process
+    src_main_ts__HocGiChoiNayApp_renderAuditModal["HocGiChoiNayApp: Render Audit Modal [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen["Route Wizard Step View [+]"]:::process
+    src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup["HocGiChoiNayApp: Render Internet Search Popup"]:::process
+    src_main_ts__HocGiChoiNayApp_renderJsonAiModal["Render JSON & AI Generator Modal"]:::process
+    src_main_ts__bootstrapApp{{"Bootstrap Application"}}:::start
+    src_utils_cartoonArtEngine_ts__buildUnifiedCartoonPrompt["Build Unified Cartoon Prompt"]:::process
+    src_utils_cartoonArtEngine_ts__renderCartoonItemVisual["Render Cartoon Item Visual [+]"]:::process
+    src_utils_cartoonSceneRenderer_ts__renderCartoonScene["Render Cartoon Scene [+]"]:::process
+    src_utils_onlineImageFetcher_ts__buildKidFriendlySearchChips(["Build Kid Friendly Search Chips"]):::endpoint
+    src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem["Resolve Online Image For Item [+]"]:::process
+    src_utils_onlineImageFetcher_ts__searchOpenverse{{"Search Openverse"}}:::start
+    src_utils_promptBuilder_ts__buildItemVisualPrompt["Build Item Visual Prompt"]:::process
+    src_utils_promptBuilder_ts__buildVisualPrompt{{"Build Visual Prompt"}}:::start
+    src_utils_promptBuilder_ts__sanitizeKidSafeScene(["Sanitize Kid Safe Scene"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_constructor{{"Init Web Audio Engine"}}:::start
+    src_utils_soundEngine_ts__TactileSoundEngine_init(["TactileSoundEngine: Init"]):::endpoint
+    src_utils_soundEngine_ts__TactileSoundEngine_isMuted(["TactileSoundEngine: Is Muted"]):::endpoint
+    src_utils_storageManager_ts__loadActiveLessonPack["Load Current Active Pack [+]"]:::process
+    src_utils_storageManager_ts__loadAllSubjects(["Load Built-in & Custom Subjects"]):::endpoint
+    src_utils_storageManager_ts__loadSavedLessonPacks["Load All Saved Lesson Packs"]:::process
+    src_utils_validator_ts__buildAISystemPrompt(["Build AI Lesson System Prompt"]):::endpoint
+    src_utils_validator_ts__shuffleDeterministic(["Shuffle Deterministic"]):::endpoint
+    src_utils_validator_ts__synthesizeTrainTracksFromItems["Auto-Synthesize Train Tracks"]:::process
+    src_utils_validator_ts__validateLessonPack["Validate Unified JSON Schema"]:::process
+    src_utils_visualRenderer_ts__getGeneratedImageUrl{{"Resolve AI Cartoon Image URL"}}:::start
+    src_utils_visualRenderer_ts__getImageGenConfig(["Load Image Generation Config"]):::endpoint
+    vite_config_ts__enqueueDdg(["Enqueue Ddg"]):::endpoint
+    vite_config_ts__internetImageSearchPlugin{{"Internet Image Search Plugin"}}:::start
+    vite_config_ts__internetImageSearchPlugin_configureServer{{"internetImageSearchPlugin: Configure Server"}}:::start
+    vite_config_ts__queryAllInternetImages["Query All Internet Images"]:::process
+    style src_main_ts__HocGiChoiNayApp_bindEvents stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_mountActiveMinigame stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_renderAuditModal stroke-width:4px
+    style src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen stroke-width:4px
+    style src_utils_cartoonArtEngine_ts__renderCartoonItemVisual stroke-width:4px
+    style src_utils_cartoonSceneRenderer_ts__renderCartoonScene stroke-width:4px
+    style src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem stroke-width:4px
+    style src_utils_storageManager_ts__loadActiveLessonPack stroke-width:4px
+    src_data_starterPacks_ts__buildUnitCatalogPack -.->|"build unified cartoon prompt"| src_utils_cartoonArtEngine_ts__buildUnifiedCartoonPrompt
+    src_data_starterPacks_ts__buildUnitCatalogPack -.->|"auto-synthesize train tracks"| src_utils_validator_ts__synthesizeTrainTracksFromItems
+    src_games_conceptPopGame_ts__mountConceptPopGame_tick -->|"update dompositions"| src_games_conceptPopGame_ts__mountConceptPopGame_updateDOMPositions
+    src_main_ts__HocGiChoiNayApp_bindEvents -->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"auto-synthesize train tracks"| src_utils_validator_ts__synthesizeTrainTracksFromItems
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"build unified cartoon prompt"| src_utils_cartoonArtEngine_ts__buildUnifiedCartoonPrompt
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"render cartoon scene"| src_utils_cartoonSceneRenderer_ts__renderCartoonScene
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"resolve online image for item"| src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem
+    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"build ai lesson system prompt"| src_utils_validator_ts__buildAISystemPrompt
+    src_main_ts__HocGiChoiNayApp_constructor -.->|"load built-in & custom subjects"| src_utils_storageManager_ts__loadAllSubjects
+    src_main_ts__HocGiChoiNayApp_constructor -.->|"load all saved lesson packs"| src_utils_storageManager_ts__loadSavedLessonPacks
+    src_main_ts__HocGiChoiNayApp_constructor -.->|"load current active pack"| src_utils_storageManager_ts__loadActiveLessonPack
+    src_main_ts__HocGiChoiNayApp_constructor -->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages -.->|"resolve online image for item"| src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem
+    src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages -.->|"render cartoon scene"| src_utils_cartoonSceneRenderer_ts__renderCartoonScene
+    src_main_ts__HocGiChoiNayApp_render -.->|"load image generation config"| src_utils_visualRenderer_ts__getImageGenConfig
+    src_main_ts__HocGiChoiNayApp_render -.->|"is muted"| src_utils_soundEngine_ts__TactileSoundEngine_isMuted
+    src_main_ts__HocGiChoiNayApp_render -.->|"route wizard step view"| src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen
+    src_main_ts__HocGiChoiNayApp_render -.->|"render custom subject modal"| src_main_ts__HocGiChoiNayApp_renderAddSubjectModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render visual mode config modal"| src_main_ts__HocGiChoiNayApp_renderAiImageModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render audit modal"| src_main_ts__HocGiChoiNayApp_renderAuditModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render audit fix modal"| src_main_ts__HocGiChoiNayApp_renderAuditFixModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render internet search popup"| src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup
+    src_main_ts__HocGiChoiNayApp_render -.->|"render json & ai generator modal"| src_main_ts__HocGiChoiNayApp_renderJsonAiModal
+    src_main_ts__HocGiChoiNayApp_render -.->|"render noodles codebase map"| src_main_ts__HocGiChoiNayApp_renderArchitectureModal
+    src_main_ts__HocGiChoiNayApp_render -->|"bind ui & wizard events"| src_main_ts__HocGiChoiNayApp_bindEvents
+    src_main_ts__HocGiChoiNayApp_render -.->|"hydrate online vocab images"| src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages
+    src_main_ts__HocGiChoiNayApp_render -->|"mount selected minigame engine"| src_main_ts__HocGiChoiNayApp_mountActiveMinigame
+    src_main_ts__HocGiChoiNayApp_renderAiImageModal -.->|"load image generation config"| src_utils_visualRenderer_ts__getImageGenConfig
+    src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
+    src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
+    src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup -.->|"build kid friendly search chips"| src_utils_onlineImageFetcher_ts__buildKidFriendlySearchChips
+    src_main_ts__HocGiChoiNayApp_renderInternetSearchPopup -.->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
+    src_main_ts__HocGiChoiNayApp_renderJsonAiModal -.->|"build ai lesson system prompt"| src_utils_validator_ts__buildAISystemPrompt
+    src_main_ts__bootstrapApp -->|"init"| src_utils_soundEngine_ts__TactileSoundEngine_init
+    src_main_ts__bootstrapApp -.->|"initialize app state"| src_main_ts__HocGiChoiNayApp_constructor
+    src_utils_cartoonArtEngine_ts__buildUnifiedCartoonPrompt -.->|"build item visual prompt"| src_utils_promptBuilder_ts__buildItemVisualPrompt
+    src_utils_cartoonArtEngine_ts__renderCartoonItemVisual -.->|"render cartoon scene"| src_utils_cartoonSceneRenderer_ts__renderCartoonScene
+    src_utils_promptBuilder_ts__buildItemVisualPrompt -.->|"sanitize kid safe scene"| src_utils_promptBuilder_ts__sanitizeKidSafeScene
+    src_utils_promptBuilder_ts__buildVisualPrompt -.->|"build item visual prompt"| src_utils_promptBuilder_ts__buildItemVisualPrompt
+    src_utils_soundEngine_ts__TactileSoundEngine_constructor -->|"init"| src_utils_soundEngine_ts__TactileSoundEngine_init
+    src_utils_storageManager_ts__loadActiveLessonPack -.->|"validate unified json schema"| src_utils_validator_ts__validateLessonPack
+    src_utils_storageManager_ts__loadActiveLessonPack -.->|"load all saved lesson packs"| src_utils_storageManager_ts__loadSavedLessonPacks
+    src_utils_storageManager_ts__loadSavedLessonPacks -.->|"validate unified json schema"| src_utils_validator_ts__validateLessonPack
+    src_utils_validator_ts__synthesizeTrainTracksFromItems -.->|"shuffle deterministic"| src_utils_validator_ts__shuffleDeterministic
+    src_utils_validator_ts__validateLessonPack -.->|"auto-synthesize train tracks"| src_utils_validator_ts__synthesizeTrainTracksFromItems
+    src_utils_visualRenderer_ts__getGeneratedImageUrl -.->|"load image generation config"| src_utils_visualRenderer_ts__getImageGenConfig
+    vite_config_ts__internetImageSearchPlugin -.->|"query all internet images"| vite_config_ts__queryAllInternetImages
+    vite_config_ts__internetImageSearchPlugin_configureServer -.->|"query all internet images"| vite_config_ts__queryAllInternetImages
+    vite_config_ts__queryAllInternetImages -.->|"enqueue ddg"| vite_config_ts__enqueueDdg
