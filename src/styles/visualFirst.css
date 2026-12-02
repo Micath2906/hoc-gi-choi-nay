@@ -227,7 +227,8 @@
 .vocab-card__art .cartoon-asset-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #FFFDF7;
   display: block;
 }
 .vocab-card__word {
@@ -764,7 +765,8 @@
 .tactile-visual-badge--art img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #FFFDF7;
   display: block;
 }
 
@@ -1235,7 +1237,8 @@
 .popup-img-tile__media svg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #FFFDF7;
   display: block;
 }
 
@@ -1302,4 +1305,18 @@
   background: #E8F7EE;
   padding: 1px 6px;
   border-radius: 999px;
+}
+
+
+/* Ensure all card & minigame images show 100% uncropped */
+.cartoon-asset-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  background: #FFFDF7;
+  display: block;
+}
+
+.vocab-card.is-controls-open {
+  grid-column: span 1 !important;
 }
