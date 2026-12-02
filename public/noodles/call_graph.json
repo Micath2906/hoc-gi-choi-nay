@@ -1046,7 +1046,8 @@
         "src/games/whackMoleGame.ts::mountWhackMoleGame.startMoleCycle",
         "src/utils/soundEngine.ts::TactileSoundEngine.playPop",
         "src/utils/visualRenderer.ts::cleanMeaningText",
-        "src/utils/visualRenderer.ts::escapeHtml"
+        "src/utils/visualRenderer.ts::escapeHtml",
+        "src/utils/visualRenderer.ts::renderItemVisualHTML"
       ]
     },
     {
@@ -3869,6 +3870,7 @@
         "src/games/conceptPopGame.ts::mountConceptPopGame.renderShell",
         "src/games/flipMatchGame.ts::mountFlipMatchGame.render",
         "src/games/sortingJarsGame.ts::mountSortingJarsGame.render",
+        "src/games/whackMoleGame.ts::mountWhackMoleGame.render",
         "src/games/wordTyperGame.ts::mountWordTyperGame.render"
       ],
       "callees": [
@@ -5371,11 +5373,19 @@
     },
     {
       "from": "src/games/whackMoleGame.ts::mountWhackMoleGame.render",
+      "to": "src/utils/visualRenderer.ts::renderItemVisualHTML",
+      "label": "render bespoke svg visual card",
+      "description": "Calls renderItemVisualHTML during Render Active Wizard Screen.",
+      "is_returned": true,
+      "index": 1
+    },
+    {
+      "from": "src/games/whackMoleGame.ts::mountWhackMoleGame.render",
       "to": "src/utils/visualRenderer.ts::escapeHtml",
       "label": "escape html",
       "description": "Calls escapeHtml during Render Active Wizard Screen.",
       "is_returned": true,
-      "index": 1
+      "index": 2
     },
     {
       "from": "src/games/whackMoleGame.ts::mountWhackMoleGame.render",
@@ -5383,7 +5393,7 @@
       "label": "clean meaning text",
       "description": "Calls cleanMeaningText during Render Active Wizard Screen.",
       "is_returned": true,
-      "index": 2
+      "index": 3
     },
     {
       "from": "src/games/whackMoleGame.ts::mountWhackMoleGame.render",
@@ -5391,7 +5401,7 @@
       "label": "on whack burrow",
       "description": "Calls mountWhackMoleGame.onWhackBurrow during Render Active Wizard Screen.",
       "is_returned": false,
-      "index": 3
+      "index": 4
     },
     {
       "from": "src/games/whackMoleGame.ts::mountWhackMoleGame.render",
@@ -5399,7 +5409,7 @@
       "label": "start mole cycle",
       "description": "Calls mountWhackMoleGame.startMoleCycle during Render Active Wizard Screen.",
       "is_returned": false,
-      "index": 4
+      "index": 5
     },
     {
       "from": "src/games/whackMoleGame.ts::mountWhackMoleGame.render",
@@ -5407,7 +5417,7 @@
       "label": "synthesize bubble pop sfx",
       "description": "Calls TactileSoundEngine.playPop during Render Active Wizard Screen.",
       "is_returned": false,
-      "index": 5
+      "index": 6
     },
     {
       "from": "src/games/whackMoleGame.ts::mountWhackMoleGame.render",
@@ -5415,7 +5425,7 @@
       "label": "populate burrows",
       "description": "Calls mountWhackMoleGame.populateBurrows during Render Active Wizard Screen.",
       "is_returned": false,
-      "index": 6
+      "index": 7
     },
     {
       "from": "src/games/whackMoleGame.ts::mountWhackMoleGame.startMoleCycle",

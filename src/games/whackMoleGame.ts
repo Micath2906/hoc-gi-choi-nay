@@ -1,6 +1,6 @@
 import { LessonItem, LessonPack } from '../types/schema';
 import { soundEngine } from '../utils/soundEngine';
-import { cleanMeaningText, escapeHtml, maskAnswerInClue } from '../utils/visualRenderer';
+import { cleanMeaningText, escapeHtml, maskAnswerInClue, renderItemVisualHTML } from '../utils/visualRenderer';
 
 interface MoleBurrow {
   holeIndex: number;
@@ -187,9 +187,8 @@ export function mountWhackMoleGame(container: HTMLElement, pack: LessonPack): ()
             : `
           <!-- Target Signboard -->
           <div class="mole-target-sign">
-            <span class="mole-target-sign__badge">${escapeHtml(item.visual.fallback_emoji_or_badge)} ${escapeHtml(
-              item.jar_bucket
-            )}</span>
+            <div class="mole-target-sign__art">${renderItemVisualHTML(item, true, pack.meta.subject)}</div>
+            <span class="mole-target-sign__badge">${escapeHtml(item.jar_bucket)}</span>
             <div class="mole-target-sign__clue">
               🔨 Hãy gõ chú chuột cầm biển khớp với: <strong>"${escapeHtml(cleanMeaningText(item.secondary_label, item.primary_label))}"</strong>
             </div>

@@ -10,12 +10,15 @@ graph LR
     src_games_whackMoleGame_ts__mountWhackMoleGame_render["Render Active Wizard Screen"]:::process
     src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle["WhackMole: Start Mole Cycle"]:::process
     src_games_whackMoleGame_ts__mountWhackMoleGame_stopMoleCycle(["WhackMole: Stop Mole Cycle"]):::endpoint
+    src_utils_cartoonArtEngine_ts__renderCartoonItemVisual["Render Cartoon Item Visual [+]"]:::process
     src_utils_soundEngine_ts__TactileSoundEngine_getContext(["TactileSoundEngine: Get Context"]):::endpoint
     src_utils_soundEngine_ts__TactileSoundEngine_playPop["Synthesize Bubble Pop SFX"]:::process
     src_utils_visualRenderer_ts__cleanMeaningText["Clean Meaning Text"]:::process
     src_utils_visualRenderer_ts__escapeHtml(["Escape Html"]):::endpoint
     src_utils_visualRenderer_ts__escapeRegExp(["Escape Reg Exp"]):::endpoint
+    src_utils_visualRenderer_ts__renderItemVisualHTML["Render Bespoke SVG Visual Card"]:::process
     style src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow stroke-width:4px
+    style src_utils_cartoonArtEngine_ts__renderCartoonItemVisual stroke-width:4px
     src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -.->|"get current item"| src_games_whackMoleGame_ts__mountWhackMoleGame_getCurrentItem
     src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"stop mole cycle"| src_games_whackMoleGame_ts__mountWhackMoleGame_stopMoleCycle
     src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"synthesize bubble pop sfx"| src_utils_soundEngine_ts__TactileSoundEngine_playPop
@@ -25,6 +28,7 @@ graph LR
     src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow -->|"start mole cycle"| src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle
     src_games_whackMoleGame_ts__mountWhackMoleGame_populateBurrows -.->|"get current item"| src_games_whackMoleGame_ts__mountWhackMoleGame_getCurrentItem
     src_games_whackMoleGame_ts__mountWhackMoleGame_render -.->|"get current item"| src_games_whackMoleGame_ts__mountWhackMoleGame_getCurrentItem
+    src_games_whackMoleGame_ts__mountWhackMoleGame_render -.->|"render bespoke svg visual card"| src_utils_visualRenderer_ts__renderItemVisualHTML
     src_games_whackMoleGame_ts__mountWhackMoleGame_render -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
     src_games_whackMoleGame_ts__mountWhackMoleGame_render -.->|"clean meaning text"| src_utils_visualRenderer_ts__cleanMeaningText
     src_games_whackMoleGame_ts__mountWhackMoleGame_render -->|"on whack burrow"| src_games_whackMoleGame_ts__mountWhackMoleGame_onWhackBurrow
@@ -36,3 +40,4 @@ graph LR
     src_games_whackMoleGame_ts__mountWhackMoleGame_startMoleCycle -->|"render active wizard screen"| src_games_whackMoleGame_ts__mountWhackMoleGame_render
     src_utils_soundEngine_ts__TactileSoundEngine_playPop -.->|"get context"| src_utils_soundEngine_ts__TactileSoundEngine_getContext
     src_utils_visualRenderer_ts__cleanMeaningText -.->|"escape reg exp"| src_utils_visualRenderer_ts__escapeRegExp
+    src_utils_visualRenderer_ts__renderItemVisualHTML -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual

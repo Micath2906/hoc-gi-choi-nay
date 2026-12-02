@@ -537,7 +537,6 @@ export function renderCartoonItemVisual(item: LessonItem, subject = 'english'): 
           class="cartoon-asset-img"
           src="${imgUrl}"
           alt="${item.primary_label}"
-          loading="lazy"
           onload="this.parentElement.classList.remove('is-loading'); this.classList.add('is-loaded');"
           onerror="this.parentElement.classList.remove('is-loading'); this.parentElement.innerHTML='${fallbackSvg}';"
         />
