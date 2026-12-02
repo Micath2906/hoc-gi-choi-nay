@@ -27,7 +27,6 @@ graph LR
     src_main_ts__HocGiChoiNayApp_shortUnitTitle(["HocGiChoiNayApp: Short Unit Title"]):::endpoint
     src_utils_cartoonArtEngine_ts__getTopicBannerIllustrationUrl(["Get Topic Banner Illustration Url"]):::endpoint
     src_utils_cartoonArtEngine_ts__renderCartoonItemVisual["Render Cartoon Item Visual [+]"]:::process
-    src_utils_cartoonSceneRenderer_ts__auditItemVisual(["Audit Item Visual"]):::endpoint
     src_utils_cartoonSceneRenderer_ts__renderCartoonScene["Render Cartoon Scene [+]"]:::process
     src_utils_cartoonSceneRenderer_ts__renderCartoonSceneById["Render Cartoon Scene By Id [+]"]:::process
     src_utils_cartoonSceneRenderer_ts__searchCuratedSvgScenes(["Search Curated Svg Scenes"]):::endpoint
@@ -51,7 +50,6 @@ graph LR
     src_main_ts__HocGiChoiNayApp_bindEvents -->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
     src_main_ts__HocGiChoiNayApp_bindEvents -.->|"get packs for subject and grade"| src_main_ts__HocGiChoiNayApp_getPacksForSubjectAndGrade
     src_main_ts__HocGiChoiNayApp_bindEvents -.->|"render cartoon scene"| src_utils_cartoonSceneRenderer_ts__renderCartoonScene
-    src_main_ts__HocGiChoiNayApp_bindEvents -.->|"audit item visual"| src_utils_cartoonSceneRenderer_ts__auditItemVisual
     src_main_ts__HocGiChoiNayApp_bindEvents -.->|"resolve online image for item"| src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem
     src_main_ts__HocGiChoiNayApp_bindEvents -.->|"build ai lesson system prompt"| src_utils_validator_ts__buildAISystemPrompt
     src_main_ts__HocGiChoiNayApp_hydrateOnlineVocabImages -.->|"resolve online image for item"| src_utils_onlineImageFetcher_ts__resolveOnlineImageForItem
@@ -79,7 +77,6 @@ graph LR
     src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
     src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
     src_main_ts__HocGiChoiNayApp_renderAuditFixModal -.->|"render active wizard screen"| src_main_ts__HocGiChoiNayApp_render
-    src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"audit item visual"| src_utils_cartoonSceneRenderer_ts__auditItemVisual
     src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual
     src_main_ts__HocGiChoiNayApp_renderAuditModal -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
     src_main_ts__HocGiChoiNayApp_renderCurrentStepScreen -.->|"render step 2: unit & editor"| src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor
@@ -100,7 +97,6 @@ graph LR
     src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"escape html"| src_utils_visualRenderer_ts__escapeHtml
     src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"is time lesson pack"| src_data_grammarCatalog_ts__isTimeLessonPack
     src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"render unit hero visual"| src_main_ts__HocGiChoiNayApp_renderUnitHeroVisual
-    src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"audit item visual"| src_utils_cartoonSceneRenderer_ts__auditItemVisual
     src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"render editor drawer"| src_main_ts__HocGiChoiNayApp_renderEditorDrawer
     src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"get phonetic for item"| src_utils_phonetics_ts__getPhoneticForItem
     src_main_ts__HocGiChoiNayApp_renderStep2UnitAndEditor -.->|"render cartoon item visual"| src_utils_cartoonArtEngine_ts__renderCartoonItemVisual

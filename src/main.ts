@@ -1059,12 +1059,6 @@ export class HocGiChoiNayApp {
             <div class="study-tabs">
               <button type="button" class="study-tab ${this.unitDetailTab === 'vocab' ? 'is-active' : ''}" data-unit-tab="vocab">🔤 Từ vựng <em>${this.activePack.items.length}</em></button>
               <button type="button" class="study-tab ${this.unitDetailTab === 'grammar' ? 'is-active' : ''}" data-unit-tab="grammar">🧩 Ngữ pháp <em>${grammarList.length}</em></button>
-              <button type="button" class="study-tab" id="btn-open-visual-audit" title="Kiểm tra & sửa hình ảnh chưa phù hợp hoặc lệch nghĩa">🛡️ Kiểm tra ảnh${
-                this.activePack.items.filter((x) => !auditItemVisual(x, this.activePack.meta.subject).ok).length > 0
-                  ? ` <em>${this.activePack.items.filter((x) => !auditItemVisual(x, this.activePack.meta.subject).ok).length}</em>`
-                  : ''
-              }</button>
-              <button type="button" class="study-tab" id="btn-batch-gen-art" title="Tự động vẽ ảnh minh họa Cartoon 2D cho các từ chưa có ảnh">🎨 Vẽ ảnh cả bài</button>
               <button type="button" class="study-tab study-tab--edit ${editing ? 'is-active' : ''}" id="btn-toggle-editor-panel">✏️ ${editing ? 'Xong' : 'Sửa'}</button>
             </div>
             <div id="batch-art-progress" class="batch-art-progress" style="display:none;"></div>

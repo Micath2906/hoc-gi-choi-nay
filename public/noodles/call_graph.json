@@ -1288,7 +1288,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 2164,
+      "line": 2158,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1666,7 +1666,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 2119,
+      "line": 2113,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1757,7 +1757,7 @@
       "type": "end_point",
       "tag": "source",
       "status": "unchanged",
-      "line": 2034,
+      "line": 2028,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1770,7 +1770,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 2077,
+      "line": 2071,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1786,7 +1786,7 @@
       "type": "end_point",
       "tag": "source",
       "status": "unchanged",
-      "line": 1912,
+      "line": 1906,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1799,7 +1799,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 1638,
+      "line": 1632,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1817,7 +1817,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 1571,
+      "line": 1565,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1853,7 +1853,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 1311,
+      "line": 1305,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.renderStep2UnitAndEditor"
       ],
@@ -1871,7 +1871,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 1793,
+      "line": 1787,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1889,7 +1889,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 1938,
+      "line": 1932,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.render"
       ],
@@ -1936,7 +1936,6 @@
         "src/main.ts::HocGiChoiNayApp.renderVocabCardInlineControls",
         "src/main.ts::HocGiChoiNayApp.shortUnitTitle",
         "src/utils/cartoonArtEngine.ts::renderCartoonItemVisual",
-        "src/utils/cartoonSceneRenderer.ts::auditItemVisual",
         "src/utils/phonetics.ts::getPhoneticForItem",
         "src/utils/visualRenderer.ts::escapeHtml"
       ]
@@ -1948,7 +1947,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 1493,
+      "line": 1487,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.renderCurrentStepScreen"
       ],
@@ -1966,7 +1965,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 1539,
+      "line": 1533,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.renderCurrentStepScreen"
       ],
@@ -1999,7 +1998,7 @@
       "type": "process",
       "tag": "source",
       "status": "unchanged",
-      "line": 1153,
+      "line": 1147,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.renderStep2UnitAndEditor"
       ],
@@ -2070,7 +2069,7 @@
       "type": "start_point",
       "tag": "source",
       "status": "unchanged",
-      "line": 3613,
+      "line": 3607,
       "callers": [],
       "callees": [
         "src/main.ts::HocGiChoiNayApp.constructor",
@@ -2239,8 +2238,7 @@
       "line": 867,
       "callers": [
         "src/main.ts::HocGiChoiNayApp.bindEvents",
-        "src/main.ts::HocGiChoiNayApp.renderAuditModal",
-        "src/main.ts::HocGiChoiNayApp.renderStep2UnitAndEditor"
+        "src/main.ts::HocGiChoiNayApp.renderAuditModal"
       ],
       "callees": []
     },
@@ -7037,19 +7035,11 @@
     },
     {
       "from": "src/main.ts::HocGiChoiNayApp.renderStep2UnitAndEditor",
-      "to": "src/utils/cartoonSceneRenderer.ts::auditItemVisual",
-      "label": "audit item visual",
-      "description": "Calls auditItemVisual during Render Step 2: Unit & Editor.",
-      "is_returned": true,
-      "index": 7
-    },
-    {
-      "from": "src/main.ts::HocGiChoiNayApp.renderStep2UnitAndEditor",
       "to": "src/main.ts::HocGiChoiNayApp.renderEditorDrawer",
       "label": "render editor drawer",
       "description": "Calls HocGiChoiNayApp.renderEditorDrawer during Render Step 2: Unit & Editor.",
       "is_returned": true,
-      "index": 8
+      "index": 7
     },
     {
       "from": "src/main.ts::HocGiChoiNayApp.renderStep2UnitAndEditor",
@@ -7057,7 +7047,7 @@
       "label": "get phonetic for item",
       "description": "Calls getPhoneticForItem during Render Step 2: Unit & Editor.",
       "is_returned": true,
-      "index": 9
+      "index": 8
     },
     {
       "from": "src/main.ts::HocGiChoiNayApp.renderStep2UnitAndEditor",
@@ -7065,7 +7055,7 @@
       "label": "render cartoon item visual",
       "description": "Calls renderCartoonItemVisual during Render Step 2: Unit & Editor.",
       "is_returned": true,
-      "index": 10
+      "index": 9
     },
     {
       "from": "src/main.ts::HocGiChoiNayApp.renderStep2UnitAndEditor",
@@ -7073,7 +7063,7 @@
       "label": "render vocab card inline controls",
       "description": "Calls HocGiChoiNayApp.renderVocabCardInlineControls during Render Step 2: Unit & Editor.",
       "is_returned": true,
-      "index": 11
+      "index": 10
     },
     {
       "from": "src/main.ts::HocGiChoiNayApp.renderStep3PickGame",
